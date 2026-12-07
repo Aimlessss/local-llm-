@@ -48,6 +48,8 @@ bias_gradient *= 2 / n
 print("Weight gradient:", weight_gradient)
 print("Bias gradient:", bias_gradient)
 
+learning_rate = 0.01
+
 weight -= learning_rate * weight_gradient
 bias -= learning_rate * bias_gradient
 
