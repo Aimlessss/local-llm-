@@ -6,52 +6,56 @@ expected_outputs = [3, 5, 7, 9, 11]
 weight = 1.0
 bias = 0.0
 
-learning_rate = 0.01
-
-def forward(x):
-    return x * weight + bias
-
-predictions = []
-
-for x in inputs:
-    predictions.append(forward(x))
-
-print(predictions)
 
 
-loss = 0
+trainingloop = 1000
 
-#mse
-for i in range(len(inputs)):
-    error = predictions[i] - expected_outputs[i]
-    loss += error ** 2
+for trn in range(trainingloop):
+    learning_rate = 0.01
 
-mse = loss / len(inputs)
+    def forward(x):
+        return x * weight + bias
 
-print("MSE:", mse)
+    predictions = []
+
+    for x in inputs:
+        predictions.append(forward(x))
+
+    print(predictions)
 
 
-weight_gradient = 0
-bias_gradient = 0
+    loss = 0
 
-n = len(inputs)
+    #mse
+    for i in range(len(inputs)):
+        error = predictions[i] - expected_outputs[i]
+        loss += error ** 2
 
-for i in range(n):
-    error = predictions[i] - expected_outputs[i]
+    mse = loss / len(inputs)
 
-    weight_gradient += error * inputs[i]
-    bias_gradient += error
+    print("MSE:", mse)
 
-weight_gradient *= 2 / n
-bias_gradient *= 2 / n
 
-print("Weight gradient:", weight_gradient)
-print("Bias gradient:", bias_gradient)
+    weight_gradient = 0
+    bias_gradient = 0
 
-learning_rate = 0.01
+    n = len(inputs)
 
-weight -= learning_rate * weight_gradient
-bias -= learning_rate * bias_gradient
+    for i in range(n):
+        error = predictions[i] - expected_outputs[i]
 
-print("Updated weight:", weight)
-print("Updated bias:", bias)
+        weight_gradient += error * inputs[i]
+        bias_gradient += error
+
+    weight_gradient *= 2 / n
+    bias_gradient *= 2 / n
+
+    print("Weight gradient:", weight_gradient)
+    print("Bias gradient:", bias_gradient)
+
+    weight -= learning_rate * weight_gradient
+    bias -= learning_rate * bias_gradient
+
+    print("Updated weight:", weight)
+    print("Updated bias:", bias)
+
