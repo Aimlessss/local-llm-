@@ -9,12 +9,11 @@ bias = 0.0
 
 
 trainingloop = 1000
-
+def forward(x):
+    return x * weight + bias
 for trn in range(trainingloop):
     learning_rate = 0.01
 
-    def forward(x):
-        return x * weight + bias
 
     predictions = []
 
@@ -58,4 +57,9 @@ for trn in range(trainingloop):
 
     print("Updated weight:", weight)
     print("Updated bias:", bias)
+
+
+print("Prediction for 6:", forward(6))
+print("Prediction for 10:", forward(10))
+print("Prediction for 100:", forward(100))
 
