@@ -17,3 +17,14 @@ for x in inputs:
     predictions.append(forward(x))
 
 print(predictions)
+
+
+loss = 0
+
+for i in range(len(inputs)):
+    error = predictions[i] - expected_outputs[i]
+    loss += error ** 2
+
+mse = loss / len(inputs)
+
+print("MSE:", mse)
