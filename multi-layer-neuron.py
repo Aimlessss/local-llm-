@@ -10,6 +10,7 @@ inputs = [
     [0, 0, 1],
     [1, 1, 1]
 ]
+expected_outputs = [1, 3, 4, 5, 10]
 
 hidden_bias = [0.0, 0.0]
 output_weights = [
@@ -46,9 +47,17 @@ def forward(x):
     )
     return prediction
 
+pred = []
 
 for i in range(len(inputs)):
-    pred = []
-    pred.append(forward(inputs))
+    pred.append(forward(inputs[i]))
 
 print(pred)
+loss = 0
+for i in range(len(pred)):
+    error = pred[i] - expected_outputs[i]
+    loss += error ** 2
+
+mse = loss / len(pred)
+
+print(mse)
