@@ -48,24 +48,28 @@ for trn in range(trainingloop):
     print("MSE:", mse)
 
 
-    weight_gradient = 0
-    bias_gradient = 0
+    weight_gradients = [0.0, 0.0, 0.0]
+    bias_gradient = 0.0
 
     n = len(inputs)
 
     for i in range(n):
         error = predictions[i] - expected_outputs[i]
 
-        weight_gradient += error * inputs[i]
+        for j in range(len(weights)):
+            weight_gradients[j] += error * inputs[i][j]
+
         bias_gradient += error
 
-    weight_gradient *= 2 / n
+    for j in range(len(weights)):
+        weight_gradients[j] *= 2 / n
+
     bias_gradient *= 2 / n
 
-    print("Weight gradient:", weight_gradient)
+    print("Weight gradient:", weight_gradients)
     print("Bias gradient:", bias_gradient)
 
-    weight -= learning_rate * weight_gradient
+    weight -= learning_rate * weight_gradients
     bias -= learning_rate * bias_gradient
 
     print("Updated weight:", weight)
