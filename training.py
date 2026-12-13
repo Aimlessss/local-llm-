@@ -1,16 +1,29 @@
 import random
 
-inputs = [1, 2, 3, 4, 5]
-expected_outputs = [3, 5, 7, 9, 11]
+inputs = [
+    [0, 0, 0],
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
+    [1, 1, 1]
+]
 
-weight = 1.0
+expected_outputs = [1, 3, 4, 5, 10]
+
+weights = [1.0, 1.0, 1.0]
 bias = 0.0
+learning_rate = 0.01
 
 
 
 trainingloop = 1000
 def forward(x):
-    return x * weight + bias
+    output = 0
+
+    for i in range(len(x)):
+        output += x[i] * weights[i]
+
+    return output + bias
 for trn in range(trainingloop):
     learning_rate = 0.01
 
