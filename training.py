@@ -69,14 +69,15 @@ for trn in range(trainingloop):
     print("Weight gradient:", weight_gradients)
     print("Bias gradient:", bias_gradient)
 
-    weight -= learning_rate * weight_gradients
+    for j in range(len(weights)):
+        weights[j] -= learning_rate * weight_gradients[j]
+
     bias -= learning_rate * bias_gradient
 
-    print("Updated weight:", weight)
+    print("Updated weights:", weights)
     print("Updated bias:", bias)
 
 
-print("Prediction for 6:", forward(6))
-print("Prediction for 10:", forward(10))
-print("Prediction for 100:", forward(100))
-
+print(forward([1, 2, 3]))  # Expected: 21
+print(forward([2, 2, 2]))  # Expected: 19
+print(forward([3, 4, 5]))  # Expected: 39
