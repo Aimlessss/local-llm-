@@ -3,6 +3,14 @@ hidden_weights = [
     [-1.0, 2.0, 1.0]
 ]
 
+inputs = [
+    [0, 0, 0],
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
+    [1, 1, 1]
+]
+
 hidden_bias = [0.0, 0.0]
 output_weights = [
     2.0, 1.0
@@ -11,6 +19,7 @@ output_bias = 0.0
 
 def relu(x):
     return max(0,x)
+
 
 def neuron(inputs, weight, bias):
     output = 0.0
@@ -37,4 +46,9 @@ def forward(x):
     )
     return prediction
 
-print(forward([1, 1, 1]))
+
+for i in range(len(inputs)):
+    pred = []
+    pred.append(forward(inputs))
+
+print(pred)
